@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.2",
+  "lab_name": "外脑玩家 / Haaper 星链实验室",
+  "tagline": "跟着真人一起做真项目 · 让每个阶段的努力与能力一起被看见",
+  "unlock_campaign": {
+    "title": "TalosBrain 分步解锁式开源进度",
+    "current": 1,
+    "target": 20,
+    "unit": "份真机实测 / 上墙贡献",
+    "current_open": "v1 基础开源包（空白库初始化 + 核心目录规范 + 基础工作流）",
+    "next_reward": "第 1 关解锁：高阶自动化插件 + 跨宿主 Skill 套件全开源",
+    "milestones": [
+      { "target": 20, "label": "第 1 关 (20 份实测)", "reward": "解锁高阶自动化插件与跨宿主 Skill 套件" },
+      { "target": 50, "label": "第 2 关 (50 位贡献者)", "reward": "解锁多库协同与自定义工作流模板" }
+    ]
+  },
+  "phase": {
+    "current": "Phase 1 · 免费共建与分步解锁期",
+    "weekly_cadence": "每周四 20:00 公开技术会 / 同台直播 + AI 蒸馏周报",
+    "graduation_gates": [
+      "双核以上公开可用版本（TalosBrain 整链实测版 + 首份 MCP 兼容测试基准）",
+      "跨社区三轨贡献墙累计真实上墙 ≥ 15–20 人",
+      "稳定跑完 ≥ 4 场公开技术方案会议 / 开发直播"
+    ]
+  },
+  "satellites": [
+    {
+      "id": "talosbrain",
+      "code": "卫星 A · 第一枪（重心 70%）",
+      "name": "TalosBrain · 个人第二外脑",
+      "layer": "数据底座 · 新人友好",
+      "status": "active",
+      "status_label": "W1–W3 主攻",
+      "open_boundary": "分步解锁式开源：先开源 v1 基础版，满 20 份实测解锁高阶插件",
+      "promo_channels": "小红书 · 抖音 · 公众号",
+      "summary": "切入「个人数据底座」大流量刚需，让小白 10 分钟搭出自己的第二大脑并参与社区闯关解锁。",
+      "audience": "小白与知识工作者首选：零基础可上手，开发者可共建模板",
+      "repo_url": "https://github.com/Hanhan758/talos-superbrain-releases",
+      "github_repo": "Hanhan758/talos-superbrain-releases",
+      "missions_count": 7,
+      "highlight": "当前重心：小白 10 分钟搭脑实测，共同推进 20 份解锁条"
+    },
+    {
+      "id": "mcp-lab",
+      "code": "卫星 B · 协议接力（20%）",
+      "name": "MCP 标准协议测试社区",
+      "layer": "连接标准 · 高讨论度",
+      "status": "preparing",
+      "status_label": "W3–W4 接力",
+      "open_boundary": "测试套件、兼容矩阵与评测报告全开源（MIT / Apache-2.0）",
+      "promo_channels": "X · 掘金 · 技术社区",
+      "summary": "帮更多人规范搭建 MCP 标准，共建跨客户端（Claude / Codex / Antigravity / Cursor）兼容基准。",
+      "audience": "适合工具玩家与开发者：15 分钟跑 5 项标准用例即可上墙",
+      "repo_url": "#mcp-repo-pending",
+      "github_repo": "Hanhan758/mcp-conformance-lab",
+      "missions_count": 4,
+      "highlight": "目标产出：《2026 MCP 跨宿主兼容测试基准 v0.1》"
+    },
+    {
+      "id": "talos-geb",
+      "code": "卫星 C · 深度项目（10%）",
+      "name": "TALOS GEB · 集异璧桌面",
+      "layer": "调度应用 · 专业玩家",
+      "status": "preview",
+      "status_label": "W5 内测",
+      "open_boundary": "前期开放 macOS 体验包与架构直播（核心引擎分批评估开放）",
+      "promo_channels": "GitHub · B 站硬核拆解",
+      "summary": "基于 Rust + Tauri v2 的多终端智能体统一调度桌面，面向重度 AI 使用者与专业工程师深度讨论。",
+      "audience": "适合有基础的重度 AI 使用者与专业开发人员",
+      "repo_url": "#geb-preview-pending",
+      "github_repo": "Hanhan758/talos-geb-preview",
+      "missions_count": 2,
+      "highlight": "当前开放：重度多 Agent 调度痛点征集与架构直播预约"
+    }
+  ]
+}

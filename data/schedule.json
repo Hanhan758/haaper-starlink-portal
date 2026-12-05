@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "start_date": "2026-12-07",
+  "weekly_budget_hours": "4–6 小时/周",
+  "stages": [
+    {
+      "id": "flash",
+      "duration": "5 分钟",
+      "title": "闪电分享",
+      "level": "探索者（L1）",
+      "format": "实测踩坑 / 小技巧 / 听会复盘",
+      "support": "Haaper 连麦托举，零开播压力"
+    },
+    {
+      "id": "roundtable",
+      "duration": "30 分钟",
+      "title": "圆桌同台拆解",
+      "level": "探索者 / 领航员",
+      "format": "2–3 位成员与 Haaper 共议技术方案",
+      "support": "主持人控场，实战锚定不跑题"
+    },
+    {
+      "id": "deepdive",
+      "duration": "20 分钟",
+      "title": "专题深度直播",
+      "level": "领航员 / 星主",
+      "format": "架构演进 / 独立模块 / 新卫星路演",
+      "support": "全网视频切片署名 + 个人名片曝光"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "S01",
+      "week": "W1",
+      "date": "2026-12-10 周四 20:00",
+      "satellite": "talosbrain",
+      "title": "为什么普通人需要个人数据底座？TalosBrain 架构拆解",
+      "state": "in-progress",
+      "state_label": "筹备进行中"
+    },
+    {
+      "id": "S02",
+      "week": "W2",
+      "date": "2026-12-17 周四 20:00",
+      "satellite": "talosbrain",
+      "title": "首批跨宿主实测复盘 + 新人 5 分钟闪电分享首秀",
+      "state": "pending",
+      "state_label": "待开启"
+    },
+    {
+      "id": "S03",
+      "week": "W3",
+      "date": "2026-12-24 周四 20:00",
+      "satellite": "mcp-lab",
+      "title": "MCP 跨客户端兼容排雷现场：5 项标准用例联调",
+      "state": "unverified",
+      "state_label": "排期中"
+    },
+    {
+      "id": "S04",
+      "week": "W4",
+      "date": "2026-12-31 周四 20:00",
+      "satellite": "talos-geb",
+      "title": "MCP 基准 v0.1 发布 + TALOS GEB 多 Agent 调度架构剧透",
+      "state": "unverified",
+      "state_label": "排期中"
+    }
+  ],
+  "weeks": [
+    {
+      "week": "W1",
+      "dates": "12-07 ~ 12-13",
+      "focus": "TalosBrain 第一枪启动",
+      "ratio": "70% A · 30% 门户",
+      "state": "in-progress",
+      "progress": 60,
+      "deliverables": ["门户公网部署", "首枪招募帖发布", "第 1 场公开会 + 周报 #1"]
+    },
+    {
+      "week": "W2",
+      "dates": "12-14 ~ 12-20",
+      "focus": "首批上墙与闪电分享",
+      "ratio": "70% A · 30% 运营",
+      "state": "pending",
+      "progress": 10,
+      "deliverables": ["candidate.22 真机盲测", "新人 5 分钟首秀", "贡献墙点亮 ≥ 5 人"]
+    },
+    {
+      "week": "W3",
+      "dates": "12-21 ~ 12-27",
+      "focus": "MCP 全开源测试接力",
+      "ratio": "50% A · 40% B · 10% C",
+      "state": "unverified",
+      "progress": 0,
+      "deliverables": ["MCP 测试仓公开", "5 项兼容微任务上线", "跨宿主联调直播"]
+    },
+    {
+      "week": "W4",
+      "dates": "12-28 ~ 01-03",
+      "focus": "双核交付与破圈视频",
+      "ratio": "40% A · 40% B · 20% 视频",
+      "state": "unverified",
+      "progress": 0,
+      "deliverables": ["MCP 基准 v0.1 发布", "GEB 架构剧透", "上墙 ≥ 15 人 · 首期复盘视频"]
+    },
+    {
+      "week": "W5",
+      "dates": "01-04 ~ 01-10",
+      "focus": "TALOS GEB 体验内测",
+      "ratio": "30% A · 30% B · 40% C",
+      "state": "unverified",
+      "progress": 0,
+      "deliverables": ["GEB macOS 体验包内测", "推举首批领航员/星主"]
+    },
+    {
+      "week": "W6",
+      "dates": "01-11 ~ 01-17",
+      "focus": "Phase 2 商业切换验收",
+      "ratio": "双达标闸门复核",
+      "state": "unverified",
+      "progress": 0,
+      "deliverables": ["双达标验收通过", "开启知识星球/小报童围观付费"]
+    }
+  ],
+  "gates": [
+    { "label": "公开可用版本（双核交付）", "current": 1, "target": 2, "unit": "个" },
+    { "label": "三轨贡献墙真实上墙", "current": 1, "target": 15, "unit": "人" },
+    { "label": "公开技术会 / 直播场次", "current": 0, "target": 4, "unit": "场" }
+  ],
+  "evolution": [
+    { "code": "S0", "horizon": "0–3 月", "title": "种子自驱期", "tags": ["三核打样", "免费共建", "贡献墙破 15 人"] },
+    { "code": "S1", "horizon": "3–12 月", "title": "信用与商业期", "tags": ["围观付费实战", "人才履历信用网", "协作者免基础费"] },
+    { "code": "S2", "horizon": "1–2 年", "title": "薄壳裂变期", "tags": ["星主发起新卫星", "2–5 人薄壳小队", "商业交付与微 SaaS"] },
+    { "code": "S3", "horizon": "2–3 年+", "title": "星链联盟终局", "tags": ["10+ 卫星互联", "开源基础设施生态", "一人公司共生平台"] }
+  ]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三核卫星 · Haaper 星链实验室</title>
+  <link rel="stylesheet" href="assets/talos-tokens-v3.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="satellites">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand talos-focusable" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Haaper 星链实验室</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="talos-focusable" href="index.html">总览</a>
+        <a class="talos-focusable" href="satellites.html" aria-current="page">三核卫星</a>
+        <a class="talos-focusable" href="wall.html">贡献墙与成长树</a>
+        <a class="talos-focusable" href="stage.html">阶梯舞台</a>
+        <a class="talos-focusable" href="roadmap.html">进度计划</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="主题切换">
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="light" aria-pressed="true">亮色</button>
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="dark" aria-pressed="false">暗色</button>
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="system" aria-pressed="false">系统</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">SATELLITE MATRIX · 一主两辅</p>
+      <h1>三核铁三角卫星矩阵</h1>
+      <p class="lead">数据底座 × 开放协议 × 多 Agent 调度，按「分层开源」原则梯度发射。</p>
+    </section>
+
+    <section class="section">
+      <div class="grid-3" id="sat-cards"></div>
+    </section>
+
+    <section class="section">
+      <h2>15 分钟微任务快捷入口</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag tag-guardian">质量守门员 · L0/L1</span>
+          <h3>[TB-G01] 新手建库盲测</h3>
+          <p class="meta">下载 candidate.22 在本机跑通建库并提交体验报告</p>
+          <a class="talos-focusable" href="docs/GOOD_FIRST_MISSIONS.md" target="_blank" rel="noopener">查看完整清单 →</a>
+        </article>
+        <article class="card">
+          <span class="tag tag-guardian">质量守门员 · L1</span>
+          <h3>[MCP-G01] 5 项兼容实测</h3>
+          <p class="meta">在 Claude / Codex / Antigravity 任一宿主跑通 5 项标准用例</p>
+          <a class="talos-focusable" href="docs/GOOD_FIRST_MISSIONS.md" target="_blank" rel="noopener">查看完整清单 →</a>
+        </article>
+        <article class="card">
+          <span class="tag tag-evangelist">共建传播者 · L0/L1</span>
+          <h3>[TB-E01] 500 字听会笔记</h3>
+          <p class="meta">整理公开技术会架构决策，录用即永久登上贡献墙</p>
+          <a class="talos-focusable" href="docs/GOOD_FIRST_MISSIONS.md" target="_blank" rel="noopener">查看完整清单 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>外脑玩家 / Haaper 星链实验室</span>
+      <div class="footer-links">
+        <a class="talos-focusable" href="index.html">返回总览</a>
+        <a class="talos-focusable" href="wall.html">前往贡献墙 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

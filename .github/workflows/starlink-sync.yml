@@ -1,0 +1,42 @@
+name: Starlink Multi-Node Auto Sync
+
+on:
+  schedule:
+    # 每日北京时间 02:00 自动跨三颗卫星拉取标签数据
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-starlink-hub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portal repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync satellite nodes via standard labels
+        env:
+          STARLINK_SYNC_TOKEN: ${{ secrets.STARLINK_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_github_nodes.py
+
+      - name: Validate DS7, schema and sanitization
+        run: python3 scripts/validate_portal.py
+
+      - name: Commit updated JSON data if changed
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "haaper-starlink-bot"
+            git config user.email "bot@haaper-starlink.local"
+            git add data/satellites.json data/contributors.json
+            git commit -m "chore(sync): auto-update starlink unlock progress & contributor wall"
+            git push
+          else
+            echo "No changes to commit."
+          fi

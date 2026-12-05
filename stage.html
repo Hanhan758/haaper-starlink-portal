@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阶梯舞台 · Haaper 星链实验室</title>
+  <link rel="stylesheet" href="assets/talos-tokens-v3.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="stage">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand talos-focusable" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Haaper 星链实验室</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="talos-focusable" href="index.html">总览</a>
+        <a class="talos-focusable" href="satellites.html">三核卫星</a>
+        <a class="talos-focusable" href="wall.html">贡献墙与成长树</a>
+        <a class="talos-focusable" href="stage.html" aria-current="page">阶梯舞台</a>
+        <a class="talos-focusable" href="roadmap.html">进度计划</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="主题切换">
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="light" aria-pressed="true">亮色</button>
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="dark" aria-pressed="false">暗色</button>
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="system" aria-pressed="false">系统</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">OPEN STAGE &amp; LIVE SESSIONS</p>
+      <h1>阶梯舞台与公开技术会</h1>
+      <p class="lead">实战锚定防变水，Haaper 主持同台托举新人，让每个阶段都有开口表现的机会。</p>
+    </section>
+
+    <section class="section">
+      <h2>三档阶梯舞台</h2>
+      <div class="stage-grid" id="stage-cards"></div>
+    </section>
+
+    <section class="section">
+      <h2>近期公开技术会排期（每周四 20:00）</h2>
+      <div class="card">
+        <div id="session-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>外脑玩家 / Haaper 星链实验室</span>
+      <div class="footer-links">
+        <a class="talos-focusable" href="docs/WEEKLY_DIGEST_TEMPLATE.md" target="_blank" rel="noopener">AI 周报模板</a>
+        <a class="talos-focusable" href="roadmap.html">前往进度计划 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

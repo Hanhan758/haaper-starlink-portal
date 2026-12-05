@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1",
+  "tracks": {
+    "builder": {
+      "label": "核心构建者",
+      "desc": "代码 PR · 架构方案 · 测试断言 · Skill"
+    },
+    "guardian": {
+      "label": "质量守门员",
+      "desc": "MCP 兼容测试 · 真机验收 · Bug 复现"
+    },
+    "evangelist": {
+      "label": "共建传播者",
+      "desc": "会议实战笔记 · 踩坑教程 · FAQ 补丁"
+    }
+  },
+  "levels": [
+    {
+      "id": "stardust",
+      "name": "星尘",
+      "stage": "L0 围观入场",
+      "rule": "旁听公开技术会 · 阅读周报 · 提出真实困惑"
+    },
+    {
+      "id": "explorer",
+      "name": "探索者",
+      "stage": "L1 首次上墙",
+      "rule": "完成 1 次微任务并合并 · 5 分钟闪电分享"
+    },
+    {
+      "id": "navigator",
+      "name": "领航员",
+      "stage": "L2 深度协作",
+      "rule": "累计 ≥ 3 次有效贡献 · 20 分钟专题直播"
+    },
+    {
+      "id": "star_master",
+      "name": "星主",
+      "stage": "L3 轨道维护",
+      "rule": "主导模块维护或发起新卫星 · 商业共创分润"
+    }
+  ],
+  "contributors": [
+    {
+      "member_id": "haaper",
+      "display_name": "外脑玩家 Haaper",
+      "tagline": "发起人 · TALOS / noos 架构师",
+      "profile_url": "https://github.com/Hanhan758",
+      "is_placeholder": false,
+      "level": "star_master",
+      "tracks": ["builder", "guardian", "evangelist"],
+      "satellites": ["talosbrain", "mcp-lab", "talos-geb"],
+      "contributions": [
+        {
+          "satellite": "talosbrain",
+          "track": "builder",
+          "title": "发布 TalosBrain candidate.22 八插件测试框架包",
+          "evidence_url": "https://github.com/Hanhan758/talos-superbrain-releases",
+          "merged_at": "2026-12-05"
+        },
+        {
+          "satellite": "mcp-lab",
+          "track": "guardian",
+          "title": "确立三核星链立项底座与分层开源护栏",
+          "evidence_url": "docs/PROJECT_CHARTER.md",
+          "merged_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "member_id": "seat-guardian-01",
+      "display_name": "首位质量守门员（虚位）",
+      "tagline": "跑通 1 次 TalosBrain 建库或 5 项 MCP 测试即点亮",
+      "profile_url": "docs/GOOD_FIRST_MISSIONS.md",
+      "is_placeholder": true,
+      "level": "explorer",
+      "tracks": ["guardian"],
+      "satellites": ["talosbrain", "mcp-lab"],
+      "contributions": [
+        {
+          "satellite": "talosbrain",
+          "track": "guardian",
+          "title": "[TB-G01] macOS / Windows 建库盲测报告",
+          "evidence_url": "docs/GOOD_FIRST_MISSIONS.md",
+          "merged_at": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "member_id": "seat-evangelist-01",
+      "display_name": "首位共建传播者（虚位）",
+      "tagline": "写 1 篇 500 字听会实战笔记或补齐 FAQ 即上墙",
+      "profile_url": "docs/GOOD_FIRST_MISSIONS.md",
+      "is_placeholder": true,
+      "level": "explorer",
+      "tracks": ["evangelist"],
+      "satellites": ["talosbrain"],
+      "contributions": [
+        {
+          "satellite": "talosbrain",
+          "track": "evangelist",
+          "title": "[TB-E01] 第 1 期公开技术会实战复盘笔记",
+          "evidence_url": "docs/GOOD_FIRST_MISSIONS.md",
+          "merged_at": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "member_id": "seat-builder-01",
+      "display_name": "首位核心构建者（虚位）",
+      "tagline": "贡献 1 个领域 Skill 或 MCP 测试断言 PR 即挂名",
+      "profile_url": "docs/GOOD_FIRST_MISSIONS.md",
+      "is_placeholder": true,
+      "level": "navigator",
+      "tracks": ["builder"],
+      "satellites": ["talosbrain", "mcp-lab", "talos-geb"],
+      "contributions": [
+        {
+          "satellite": "mcp-lab",
+          "track": "builder",
+          "title": "[MCP-B01] MCP 跨宿主边界自动化断言脚本",
+          "evidence_url": "docs/GOOD_FIRST_MISSIONS.md",
+          "merged_at": "2026-12-21"
+        }
+      ]
+    }
+  ]
+}

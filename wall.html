@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贡献墙与成长树 · Haaper 星链实验室</title>
+  <link rel="stylesheet" href="assets/talos-tokens-v3.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="wall">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand talos-focusable" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Haaper 星链实验室</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="talos-focusable" href="index.html">总览</a>
+        <a class="talos-focusable" href="satellites.html">三核卫星</a>
+        <a class="talos-focusable" href="wall.html" aria-current="page">贡献墙与成长树</a>
+        <a class="talos-focusable" href="stage.html">阶梯舞台</a>
+        <a class="talos-focusable" href="roadmap.html">进度计划</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="主题切换">
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="light" aria-pressed="true">亮色</button>
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="dark" aria-pressed="false">暗色</button>
+        <button class="theme-btn talos-focusable" type="button" data-theme-mode="system" aria-pressed="false">系统</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">VISIBILITY WALL &amp; GROWTH TREE</p>
+      <h1>四阶成长树与三轨贡献墙</h1>
+      <p class="lead">满 1 次有效合并即永久挂名，让每一次测试、笔记与代码都沉淀为可见的个人进步。</p>
+    </section>
+
+    <section class="section">
+      <h2>四阶成长轨迹（星尘 → 星主）</h2>
+      <div class="ladder" id="growth-ladder"></div>
+    </section>
+
+    <section class="section">
+      <h2>跨社区三轨贡献墙</h2>
+      <div class="filter-bar">
+        <div class="filter-group" id="track-filters" role="group" aria-label="按轨道筛选"></div>
+        <div class="filter-group" id="sat-filters" role="group" aria-label="按卫星筛选"></div>
+      </div>
+      <div class="grid-3" id="wall-cards"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="member-modal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-card">
+      <div class="card-top">
+        <h3 id="modal-name">成员详情</h3>
+        <button id="modal-close" class="chip talos-focusable" type="button">关闭</button>
+      </div>
+      <p class="meta" id="modal-meta"></p>
+      <ul id="modal-contribs"></ul>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>外脑玩家 / Haaper 星链实验室</span>
+      <div class="footer-links">
+        <a class="talos-focusable" href="docs/CONTRIBUTING_WALL.md" target="_blank" rel="noopener">上墙规则</a>
+        <a class="talos-focusable" href="stage.html">前往阶梯舞台 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
