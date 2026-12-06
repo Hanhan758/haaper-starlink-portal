@@ -54,6 +54,13 @@
         {
           "satellite": "talosbrain",
           "track": "builder",
+          "title": "开源发布 TalosBrain v1 基础开源包（空白库模板 + 跨 AI 协议）",
+          "evidence_url": "https://github.com/Hanhan758/talosbrain",
+          "merged_at": "2026-12-06"
+        },
+        {
+          "satellite": "talosbrain",
+          "track": "builder",
           "title": "发布 TalosBrain candidate.22 八插件测试框架包",
           "evidence_url": "https://github.com/Hanhan758/talos-superbrain-releases",
           "merged_at": "2026-12-05"
