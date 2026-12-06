@@ -41,5 +41,6 @@
 ---
 
 ## 如何加入？
-- **GitHub 入口 & 3 分钟围观地图**：`<待填入公开仓库或门户链接>`
+- **在线门户（3 分钟围观地图）**：https://hanhan758.github.io/haaper-starlink-portal/
+- **GitHub 公开仓库**：https://github.com/Hanhan758/haaper-starlink-portal
 - **进群方式**：回复「围观」或「协作」+ 一句话介绍你最想了解或折腾的方向（无需简历，认真即可）。
