@@ -20,7 +20,7 @@
 
 | GitHub Label | 触发语义 | 中枢自动动作 |
 |---|---|---|
-| `starlink:unlock` | 经核验的有效实测 / 解锁贡献 | `satellites.json` 中 `unlock_campaign.current` 自动 +1，推高全员开源解锁进度条 |
+| `starlink:unlock` | 经核验的有效实测 / 解锁贡献 | TalosBrain 内每条带此标签的 Issue（开放或关闭）或已合并 PR 计 1，不等于独立安装人数 |
 | `starlink:builder` | 核心构建者贡献（代码/架构/Skill） | 自动归类写入 `contributors.json` 的 `builder` 轨道 |
 | `starlink:guardian` | 质量守门员贡献（实测/MCP 测试/Bug） | 自动归类写入 `contributors.json` 的 `guardian` 轨道 |
 | `starlink:evangelist` | 共建传播者贡献（笔记/教程/FAQ） | 自动归类写入 `contributors.json` 的 `evangelist` 轨道 |
@@ -32,4 +32,5 @@
 
 - **工作流文件**：`.github/workflows/starlink-sync.yml`（每日北京时间 02:00 定时运行 + 支持手动 `workflow_dispatch` 随时触发）。
 - **同步脚本**：`scripts/sync_github_nodes.py`（纯 Python 3 标准库，零外部依赖；支持 `--dry-run` 本地离线冒烟测试）。
+- **公开来源**：只同步 GitHub 明确标为公开的仓库。打卡模板上的 `starlink:guardian` 不表示已验收；TalosBrain 打卡须有 `starlink:unlock` 才进入贡献墙。
 - **安全与门禁**：每次自动同步完成后，工作流强制执行 `python3 scripts/validate_portal.py`，校验数据完整性、DS7 合规与 0 敏感泄露后才允许自动提交更新。

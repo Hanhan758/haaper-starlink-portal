@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SAT_FILE = ROOT / "data/satellites.json"
 CONTRIB_FILE = ROOT / "data/contributors.json"
 
+UNLOCK_LABEL = "starlink:unlock"
 TRACK_LABELS = {
     "starlink:builder": "builder",
     "starlink:guardian": "guardian",
@@ -23,7 +24,7 @@ TRACK_LABELS = {
 }
 
 
-def github_get(url: str, token: str | None) -> list[dict]:
+def github_get(url: str, token: str | None, *, missing_ok: bool = False) -> dict | list[dict] | None:
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "haaper-starlink-sync/1.0",
@@ -35,10 +36,27 @@ def github_get(url: str, token: str | None) -> list[dict]:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as err:
-        if err.code in (404, 410):
+        if missing_ok and err.code in (404, 410):
             print(f"[SKIP] 仓库暂未公开或不存在: {url} (HTTP {err.code})")
-            return []
+            return None
         raise RuntimeError(f"GitHub API 请求失败 ({err.code}): {url}") from err
+
+
+def labeled_items(repo: str, label: str, state: str, token: str | None):
+    page = 1
+    while True:
+        params = {"state": state, "labels": label, "per_page": 100, "page": page,
+                  "sort": "created", "direction": "asc"}
+        items = github_get(
+            f"https://api.github.com/repos/{repo}/issues?" + urllib.parse.urlencode(params),
+            token,
+        )
+        if not isinstance(items, list):
+            raise RuntimeError(f"GitHub API 标签结果格式错误：{repo}")
+        yield from items
+        if len(items) < 100:
+            return
+        page += 1
 
 
 def sync_nodes(dry_run: bool) -> dict:
@@ -46,43 +64,76 @@ def sync_nodes(dry_run: bool) -> dict:
     contrib_data = json.loads(CONTRIB_FILE.read_text(encoding="utf-8"))
     token = os.environ.get("STARLINK_SYNC_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
-    unlock_hits = 0
+    unlock_hits: int | None = None
     synced_repos = 0
+    skipped_repos = 0
+    planned_repos = 0
     existing_members = {m["member_id"]: m for m in contrib_data.get("contributors", [])}
 
+    # The campaign counter belongs to TalosBrain; other satellites retain their own wall entries.
     for sat in sat_data.get("satellites", []):
         repo = sat.get("github_repo")
         if not repo:
             continue
         if dry_run:
-            synced_repos += 1
+            planned_repos += 1
             continue
 
-        # 统计开放微任务数
-        missions_url = (
-            f"https://api.github.com/repos/{repo}/issues?"
-            + urllib.parse.urlencode({"state": "open", "labels": "starlink:mission", "per_page": 100})
-        )
-        missions = github_get(missions_url, token)
-        if missions:
-            sat["missions_count"] = len(missions)
+        # The destination is public; an authenticated read must not widen its visibility.
+        repo = urllib.parse.quote(repo, safe="/")
+        metadata = github_get(f"https://api.github.com/repos/{repo}", token, missing_ok=True)
+        if not isinstance(metadata, dict) or metadata.get("visibility") != "public":
+            print(f"[SKIP] 不同步非公开来源：{repo}")
+            skipped_repos += 1
+            continue
 
-        # 统计已关闭/合入的解锁项
-        unlock_url = (
-            f"https://api.github.com/repos/{repo}/issues?"
-            + urllib.parse.urlencode({"state": "closed", "labels": "starlink:unlock", "per_page": 100})
-        )
-        unlocks = github_get(unlock_url, token)
-        unlock_hits += len(unlocks)
+        sat["missions_count"] = len({
+            item["id"] for item in labeled_items(repo, "starlink:mission", "open", token)
+            if "pull_request" not in item
+        })
+        pulls: dict[int, str | None] = {}
 
-        # 汇总三轨贡献者
+        def merged_at(item: dict) -> str | None:
+            number = item["number"]
+            if number not in pulls:
+                data = github_get(f"https://api.github.com/repos/{repo}/pulls/{number}", token)
+                if not isinstance(data, dict) or "merged_at" not in data:
+                    raise RuntimeError(f"GitHub API 合并状态无法确认：{repo}#{number}")
+                pulls[number] = data["merged_at"]
+            return pulls[number]
+
+        is_talosbrain = sat["id"] == "talosbrain"
+        accepted: dict[int, dict] = {}
+        if is_talosbrain:
+            for item in labeled_items(repo, UNLOCK_LABEL, "all", token):
+                if "pull_request" not in item or (
+                    item.get("state") == "closed" and merged_at(item)
+                ):
+                    accepted[item["id"]] = item
+            unlock_hits = len(accepted)
+
         for label, track in TRACK_LABELS.items():
-            t_url = (
-                f"https://api.github.com/repos/{repo}/issues?"
-                + urllib.parse.urlencode({"state": "closed", "labels": label, "per_page": 100})
-            )
-            items = github_get(t_url, token)
-            for item in items:
+            items = {item["id"]: item for item in labeled_items(repo, label, "closed", token)}
+            if is_talosbrain and track == "guardian":
+                # The check-in template applies guardian before it's accepted.
+                items = {
+                    issue_id: item for issue_id, item in items.items()
+                    if "pull_request" in item
+                }
+                items.update({
+                    issue_id: item for issue_id, item in accepted.items()
+                    if label in {entry["name"] for entry in item.get("labels", [])}
+                })
+
+            for item in items.values():
+                if "pull_request" in item:
+                    date = merged_at(item)
+                else:
+                    if item.get("state_reason") in {"not_planned", "duplicate"} and item["id"] not in accepted:
+                        continue
+                    date = item.get("closed_at") or item.get("created_at")
+                if not date:
+                    continue
                 user = item.get("user") or {}
                 login = user.get("login")
                 if not login:
@@ -114,23 +165,24 @@ def sync_nodes(dry_run: bool) -> dict:
                             "track": track,
                             "title": item.get("title", "社区贡献"),
                             "evidence_url": evidence_url,
-                            "merged_at": (item.get("closed_at") or "2026-12-06")[:10],
+                            "recorded_at": date[:10],
                         }
                     )
                 if len(member["contributions"]) >= 3 and member.get("level") == "explorer":
                     member["level"] = "navigator"
         synced_repos += 1
 
-    if not dry_run and unlock_hits > 0:
-        base_unlock = sat_data.get("unlock_campaign", {}).get("current", 1)
-        sat_data["unlock_campaign"]["current"] = max(base_unlock, unlock_hits)
+    if unlock_hits is not None:
+        sat_data["unlock_campaign"]["current"] = unlock_hits
 
     summary = {
         "dry_run": dry_run,
         "synced_repos": synced_repos,
+        "skipped_repos": skipped_repos,
+        "planned_repos": planned_repos,
         "unlock_current": sat_data.get("unlock_campaign", {}).get("current", 0),
         "unlock_target": sat_data.get("unlock_campaign", {}).get("target", 20),
-        "total_contributors": len(contrib_data.get("contributors", [])),
+        "total_contributors": sum(not member.get("is_placeholder") for member in existing_members.values()),
     }
 
     if not dry_run:
