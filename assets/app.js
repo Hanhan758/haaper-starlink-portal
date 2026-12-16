@@ -87,12 +87,12 @@
       }
 
       const bonus = done.size === 4 ? 1 : 0;
-      const cur = (unlock?.current || 1) + bonus;
+      const cur = unlock?.current ?? 0;
       const target = unlock?.target || 20;
-      document.getElementById("unlock-label").textContent = `TalosBrain 分步解锁开源：${cur} / ${target} 份实测${bonus ? " (+1)" : ""}`;
+      document.getElementById("unlock-label").textContent = `TalosBrain 分步解锁开源：${cur} / ${target} 份已核验贡献`;
       document.getElementById("unlock-bar").style.width = `${Math.min(100, Math.round((cur / target) * 100))}%`;
       document.getElementById("quest-stars").textContent = `${"★ ".repeat(done.size)}${"☆ ".repeat(4 - done.size)} (${done.size}/4)`;
-      document.getElementById("quest-tip").textContent = bonus ? "✓ 已通关，快去打卡上墙！" : "勾选全部 4 步可预览解锁进度 +1";
+      document.getElementById("quest-tip").textContent = bonus ? "✓ 已通关，快去打卡上墙！" : "勾选全部 4 步后提交打卡，经核验才计入进度";
     };
 
     [selRole, selOs, selAi].forEach((s) => s.addEventListener("change", render));
@@ -160,7 +160,7 @@
         ul.innerHTML = "";
         for (const c of m.contributions) {
           const li = el("li", "");
-          const a = el("a", "talos-focusable", `${c.title} (${c.merged_at})`);
+          const a = el("a", "talos-focusable", `${c.title} (${c.recorded_at ?? c.merged_at})`);
           a.href = c.evidence_url;
           a.target = "_blank";
           a.rel = "noopener";
