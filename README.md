@@ -20,3 +20,9 @@ python3 scripts/validate_portal.py
 python3 -m http.server 8765
 # 浏览器打开 http://127.0.0.1:8765
 ```
+
+## 页面回归检查
+
+四个独立子页使用 `assets/pages.js`，首页仍使用 `assets/app.js`。
+安装 Playwright 与其 Chromium 测试浏览器后，运行 `node scripts/test_pages.cjs`。
+也可设置 `BROWSER_PATH` 使用已有 Chromium。测试会启动临时本地 HTTP 服务，检查五个直接入口、桌面/手机尺寸、贡献筛选与详情、主题、导航和数据加载失败提示，不访问线上页面。

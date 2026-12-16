@@ -36,6 +36,8 @@ def check_required_files() -> None:
         "assets/talos-tokens-v2.css",
         "assets/styles.css",
         "assets/app.js",
+        "assets/pages.js",
+        "assets/pages.css",
         "data/satellites.json",
         "data/contributors.json",
         "data/schedule.json",
