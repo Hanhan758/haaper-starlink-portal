@@ -1,0 +1,25 @@
+/* Independent-page layout, reusing the same DS7 tokens as the homepage. */
+@layer talos.component {
+  .container { width: min(100%, 1040px); margin: 0 auto; padding: 0 var(--talos-space-4, 16px); }
+  body:not([data-page="minimal"]) .topbar-inner { height: auto; min-height: 44px; padding-block: 12px; flex-wrap: wrap; }
+  .nav { display: flex; flex-wrap: wrap; gap: 12px; }
+  .nav [aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .page-hero, .section { padding-block: var(--talos-space-5, 20px); border-bottom: 1px solid var(--talos-border-subtle); }
+  .eyebrow, .meta { color: var(--talos-text-secondary); }
+  .grid-3, .stage-grid, .ladder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--talos-space-4, 16px); }
+  .ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card { min-width: 0; padding: var(--talos-space-4, 16px); border: 1px solid var(--talos-border-subtle); border-radius: var(--talos-radius-md, 8px); overflow-wrap: anywhere; }
+  .card h3 { margin-top: 0; }
+  .section h2 { margin-bottom: var(--talos-space-3, 12px); }
+  .filter-bar { margin-bottom: var(--talos-space-4, 16px); }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .filter-group [aria-pressed="true"] { border-color: var(--talos-action-primary-bg); font-weight: 700; }
+  .footer-inner, .card-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  body:not([data-page="minimal"]) .modal-card { max-height: calc(100dvh - 32px); overflow-y: auto; overflow-wrap: anywhere; }
+  body:not([data-page="minimal"]) .footer-links { flex-wrap: wrap; }
+  .page-load-error { padding: 12px; border: 1px solid var(--talos-border-strong); }
+  @media (max-width: 680px) {
+    .grid-3, .stage-grid, .ladder { grid-template-columns: 1fr; }
+    .topbar-inner .nav { flex-basis: 100%; order: 3; }
+  }
+}
